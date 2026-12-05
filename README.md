@@ -48,11 +48,16 @@ My TV model is: <MODEL NAME HERE>. Its IP address is: <tv ip>.
    follow PROMPT.md step by step on the real TV, with all its safety rules: back up first, disable with
    tools/disable.sh (never uninstall, never root), small batches with a screenshot between them, and ask me
    before touching anything my family uses (streaming apps, voice assistant, Chromecast, firmware updater).
-2. For the launcher, install the released Xorex's Home APK instead of building one:
-   download the newest XorexsHome-*.apk from https://github.com/XorexYT/xorex-home/releases/latest, then run
+2. For the launcher, install the released Xorex's Home APK instead of building one. First ask me whether I want
+   the TV's own (stock) launcher disabled: tell me it gives a smoother experience (it stops running in the
+   background and stops taking Home back) and that tools/restore.sh undoes it. Then download the newest
+   XorexsHome-*.apk from https://github.com/XorexYT/xorex-home/releases/latest and run
    `TV_HOST=<tv ip> APK=<path to the downloaded apk> launcher/build-and-install.sh`
    (on Windows: `$env:APK='<path>'; launcher\build-and-install.ps1 -TvHost <tv ip>`).
-   That script installs it, checks it really starts, and only then hands Home over, with a rollback if it fails.
+   If I said no, add `STOCK_LAUNCHER=none` (Windows: `-StockLauncher none`) so the stock launcher stays enabled.
+   The script installs the launcher, checks it really starts, and only then hands Home over, with a rollback if
+   it fails. Keep PROMPT.md's Home rules: on a CVTE board (any com.cvte.* package) or when setupwraith owns the
+   Wi-Fi network, leave the stock launcher enabled whatever I answered, and tell me why.
    Its package is com.xorex.home. If the download or install fails, stop and show me the error.
 3. Ask me to press Home on the real remote and tell you what I see. Reboot once and confirm Home and ADB come back.
 4. Show me where Customisation is (the pills at the top of the home screen) and how to turn on Phone upload,
