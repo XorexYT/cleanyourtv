@@ -1,3 +1,74 @@
+# Clean Your TV: Xorex's Home edition
+
+This is a modified copy of [Clean Your TV](https://github.com/Gathin23/cleanyourtv) by Gathin (MIT licence). It
+debloats an Android TV the same way, but installs **[Xorex's Home](https://github.com/XorexYT/xorex-home)** as the
+home screen: the launcher with its own icon, a first-run setup, 26 built-in wallpapers, phone upload of your own
+wallpapers, weather and a Customisation screen. It was made on a Dawlance Android TV.
+
+- Launcher source and its APK: [XorexYT/xorex-home](https://github.com/XorexYT/xorex-home) ·
+  [latest APK](https://github.com/XorexYT/xorex-home/releases/latest)
+- Original project, TV lists and docs: everything below this section is the upstream README.
+
+## Before you start
+
+1. A computer (Mac, Linux or Windows) on the same Wi-Fi as the TV.
+2. On the TV: Settings → Device Preferences → About → press OK on **Build** seven times. Go back →
+   **Developer options** → turn on **USB debugging** (and **Network debugging** if your TV shows it).
+   Note the TV's IP address from Settings → Network.
+3. A coding agent that can run commands: [Claude Code](https://claude.com/claude-code), Codex, Gemini CLI or similar.
+
+## Just the launcher (5 minutes)
+
+Download `XorexsHome-1.0.apk` from [Releases](https://github.com/XorexYT/xorex-home/releases/latest), then:
+
+```bash
+adb connect 192.168.1.50:5555
+```
+
+```bash
+adb install -r XorexsHome-1.0.apk
+```
+
+```bash
+adb shell cmd package set-home-activity --user 0 com.xorex.home/com.gathin.tvhome.MainActivity
+```
+
+Use your TV's IP instead of `192.168.1.50`, and press *Allow* on the TV when it asks. Press Home on the remote.
+The [xorex-home README](https://github.com/XorexYT/xorex-home#install-it-about-10-minutes) has the full steps.
+
+## Debloat and launcher, with a coding agent
+
+Open a terminal, then paste this into your agent. Fill in the two `<...>` first.
+
+```text
+Clean up my Android TV and install Xorex's Home as its home screen.
+My TV model is: <MODEL NAME HERE>. Its IP address is: <tv ip>.
+
+1. Clone https://github.com/XorexYT/cleanyourtv and work inside it. Read AGENTS.md and PROMPT.md first and
+   follow PROMPT.md step by step on the real TV, with all its safety rules: back up first, disable with
+   tools/disable.sh (never uninstall, never root), small batches with a screenshot between them, and ask me
+   before touching anything my family uses (streaming apps, voice assistant, Chromecast, firmware updater).
+2. For the launcher, install the released Xorex's Home APK instead of building one:
+   download the newest XorexsHome-*.apk from https://github.com/XorexYT/xorex-home/releases/latest, then run
+   `TV_HOST=<tv ip> APK=<path to the downloaded apk> launcher/build-and-install.sh`
+   (on Windows: `$env:APK='<path>'; launcher\build-and-install.ps1 -TvHost <tv ip>`).
+   That script installs it, checks it really starts, and only then hands Home over, with a rollback if it fails.
+   Its package is com.xorex.home. If the download or install fails, stop and show me the error.
+3. Ask me to press Home on the real remote and tell you what I see. Reboot once and confirm Home and ADB come back.
+4. Show me where Customisation is (the pills at the top of the home screen) and how to turn on Phone upload,
+   which shows the TV's address there.
+5. Finish as PROMPT.md says: USB debugging and Network debugging off, authorisations revoked, reboot, and
+   tools/adb-closed.py <tv ip> must report the port closed.
+```
+
+Everything the agent disables can be undone with `tools/restore.sh` (`tools/restore.ps1` on Windows).
+
+To build the launcher from this repo's source instead, leave `APK=` out: `launcher/build-and-install.sh` then
+builds `launcher/` with Gradle (JDK 17, Android SDK 34) and installs that. A build signed with another key can't
+update the release APK in place; uninstall one before installing the other.
+
+---
+
 <p align="center">
   <a href="https://cleanyour.tv"><img src="https://raw.githubusercontent.com/Gathin23/cleanyourtv/main/docs/banner.png" alt="CleanYourTV. Your TV, minus the ads. Strip the bloatware from any Android TV or Google TV over Wi-Fi and replace the ad-filled home screen with a clean launcher that looks like an Apple TV. No root, no cable, nothing uninstalled, and a one-line restore." width="800"></a>
 </p>

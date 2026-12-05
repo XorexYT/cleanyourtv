@@ -4,6 +4,8 @@ No connection to a real TV. Delays model the two independent reports in #994;
 fixtures exercise component-specific ActivityManager binding evidence, not labels.
 """
 import contextlib
+import os as _os
+_os.environ.setdefault("LAUNCHER_PKG", "com.gathin.tvhome")  # the fake TVs answer with the upstream package name
 import io
 import os
 from pathlib import Path
@@ -216,7 +218,7 @@ class Recovery(unittest.TestCase):
         tv = TV(home='com.google.android.apps.tv.launcherx/.HomeActivity')
         restart.restart(tv, tv.pause)
         start = next(x for x in tv.calls if x.startswith('am start '))
-        self.assertIn('-n com.gathin.tvhome/.MainActivity', start)
+        self.assertIn('-n com.gathin.tvhome/com.gathin.tvhome.MainActivity', start)
         tv = TV()
         restart.restart(tv, tv.pause)
         start = next(x for x in tv.calls if x.startswith('am start '))

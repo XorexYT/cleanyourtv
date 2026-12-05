@@ -26,6 +26,8 @@ What counts as a command: a line with no backticks on it, as in tests/test_reboo
 Run from the repository root: python3 -m unittest discover -s tests -v
 """
 import json
+import os as _os
+_os.environ.setdefault("LAUNCHER_PKG", "com.gathin.tvhome")  # the fake TVs answer with the upstream package name
 import os
 from pathlib import Path
 import re

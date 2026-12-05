@@ -10,6 +10,8 @@ These tests run the real tools/theme.sh against a stub tools/tv.py whose "TV she
 and a stub `content` command standing in for the provider, so the command order is what a TV would see.
 """
 import json
+import os as _os
+_os.environ.setdefault("LAUNCHER_PKG", "com.gathin.tvhome")  # the fake TVs answer with the upstream package name
 import os
 from pathlib import Path
 import shutil

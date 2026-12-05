@@ -17,6 +17,8 @@ its clear string runs through /bin/sh, and the order of its checks is pinned as 
 Run from the repository root: python3 -m unittest discover -s tests -v
 """
 import os
+import os as _os
+_os.environ.setdefault("LAUNCHER_PKG", "com.gathin.tvhome")  # the fake TVs answer with the upstream package name
 from pathlib import Path
 import re
 import shutil

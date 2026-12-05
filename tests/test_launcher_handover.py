@@ -7,6 +7,8 @@ between disabling the stock launcher and confirming the result (#239).
 Run from the repository root: python3 -m unittest discover -s tests -v
 """
 import json
+import os as _os
+_os.environ.setdefault("LAUNCHER_PKG", "com.gathin.tvhome")  # the fake TVs answer with the upstream package name
 import os
 from pathlib import Path
 import shutil

@@ -20,6 +20,8 @@ chooser stays what it was, so the fix lives in save() and the last two tests pin
 Run from the repository root: python3 -m unittest discover -s tests -v
 """
 import sys
+import os as _os
+_os.environ.setdefault("LAUNCHER_PKG", "com.gathin.tvhome")  # the fake TVs answer with the upstream package name
 import unittest
 from pathlib import Path
 

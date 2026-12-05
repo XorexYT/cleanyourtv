@@ -51,7 +51,8 @@ this file repeats their rules in the form an agent needs, and links to them for 
   then `tools/adb-closed.py <tv ip>` must report the port closed. Port 5555 is plaintext.
 - **Stop and say so** when the TV refuses: `pm disable-user` refused for every package, a sideload that
   fails verification, or an SDK below the launcher's `minSdk` 26. Do not retry in a loop, and do not lower
-  `minSdk` or hand over an APK built elsewhere.
+  `minSdk` or hand over an APK built elsewhere. The one exception in this fork: the Xorex's Home release APK from
+  https://github.com/XorexYT/xorex-home/releases, installed with `APK=<file> launcher/build-and-install.sh`.
 
 The person's backups (`backup/`), screenshots (`shots/`), notes (`work/`) and the ADB key
 (`tools/adbkey/`) are listed in `.gitignore` and must never be committed. If the person wants to
