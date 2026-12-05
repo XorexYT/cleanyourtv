@@ -2,7 +2,7 @@
 """One place for the project's add-ons, themes and switches: what each is, its screenshot, what is on the TV,
 and installing, updating or removing it the way its creator wrote it down. Nothing is downloaded: everything comes
 from this checkout of the repo, and every install runs the creator's own script (an add-on's install.sh or
-build-and-install.sh, or the steps in addons/README.md; tools/theme.sh for themes).
+build-and-install.sh; tools/theme.sh for themes).
 
     tools/venv/bin/python -I tools/manage.py list [addons|themes|switches]
     tools/venv/bin/python -I tools/manage.py show <add-on, theme or switch>
@@ -64,7 +64,10 @@ def plain(cell):
 
 
 def addons(root=ROOT):
-    text = (root / "addons" / "README.md").read_text(encoding="utf-8")
+    readme = root / "addons" / "README.md"
+    if not readme.is_file():  # this fork ships no add-ons
+        return []
+    text = readme.read_text(encoding="utf-8")
     out = []
     for c in table_rows(text, "| Add-on |"):
         m = re.match(r"\[([^\]]+)\]\(([^)/]+)/\)", c[0])

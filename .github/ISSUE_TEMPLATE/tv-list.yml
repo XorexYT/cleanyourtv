@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Lists people have tested live in [`examples/`](../tree/main/examples). If you already have a working list, a pull request is even better: see [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md).
+        Lists people have tested live in [`examples/`](../tree/main/examples). If you already have a working list, a pull request is even better: see [docs/workflows/tv-list.md](../blob/main/docs/workflows/tv-list.md).
   - type: input
     id: model
     attributes:

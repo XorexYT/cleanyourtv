@@ -8,7 +8,7 @@ as [`wanbo-x5-pro`](../../examples/wanbo-x5-pro/debloat.txt) and
 
 The owner followed [`PROMPT.md`](../../PROMPT.md) on Windows 11 and applied the list by hand with
 `pm disable-user`, not through `tools/disable.sh`. **So this is not an `examples/` list.** It was applied on one day and
-checked after a reboot; [`CONTRIBUTING.md`](../../CONTRIBUTING.md) asks for a few days first. What carries to
+checked after a reboot; [`CONTRIBUTING.md`](https://github.com/Gathin23/cleanyourtv/blob/main/CONTRIBUTING.md) asks for a few days first. What carries to
 another unit is the ordering, the quirks and the remote buttons below.
 
 ## Identify the firmware

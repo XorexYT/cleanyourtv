@@ -94,7 +94,6 @@ so `debloat.txt` here is the list to run; this section records the deltas and wh
 packages were applied in five batches with `tools/disable.sh` and checked after one reboot, but they have **not**
 been lived with for several days, so nothing was added to `debloat.txt` beyond two header lines naming this unit.
 
-![Reference launcher on the TCL 65Q7D Pro, five-tile dock, rotating wallpaper (greeting name and Wi-Fi name blurred)](65q7d-pro-home.png)
 
 ### Identify the firmware
 

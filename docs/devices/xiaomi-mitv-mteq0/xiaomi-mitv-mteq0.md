@@ -41,5 +41,3 @@ what the standard action resolves to. Its Account & Security page is also reacha
 - ADB stays enabled across standby; the port needs about 8 seconds to come back after a wake.
 - The voice remote's "open settings" opens Xiaomi's own settings app, not the AOSP one.
 
-![Settings long-press menu with the Native settings row](native-settings-menu.png)
-![Xiaomi's native settings main page](native-settings.png)

@@ -105,7 +105,7 @@ the name show.
 Add one row to the table in [`themes/README.md`](README.md):
 
 ```markdown
-| [`retro/`](retro/) | What it looks like in one line | <img src="retro/screenshot.jpg" width="320" alt="retro theme"> |
+| [`retro/`](retro/) | What it looks like in one line |
 ```
 
 ## 7. Open the pull request

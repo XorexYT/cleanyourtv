@@ -7,7 +7,7 @@ and reports that the debloat, the launcher install, the HOME handover, the remot
 Private DNS all worked, with ADB closed at the end.
 
 He also says when: the list was applied the day he wrote #475. So **this is not an `examples/` list**.
-[`CONTRIBUTING.md`](../../CONTRIBUTING.md) asks for a few days of living with a list before it goes there,
+[`CONTRIBUTING.md`](https://github.com/Gathin23/cleanyourtv/blob/main/CONTRIBUTING.md) asks for a few days of living with a list before it goes there,
 and nothing here was reboot-soaked or repeated on a second unit. The package block below is his, quoted
 as he posted it; the sections after it are the parts that carry to another set, which is why the file
 exists at all.

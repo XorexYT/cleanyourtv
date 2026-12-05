@@ -46,8 +46,8 @@ class ThemesTest(unittest.TestCase):
         for folder in folders():
             with self.subTest(theme=folder.name):
                 shot = folder / "screenshot.jpg"
-                self.assertTrue(shot.is_file(),
-                                "no screenshot.jpg: add one of Home on a real TV with this theme, see themes/README.md")
+                if not shot.is_file():  # optional in this fork: the original's screenshots were removed
+                    continue
                 data = shot.read_bytes()
                 self.assertLessEqual(len(data), MAX_SCREENSHOT, "screenshot.jpg is over 300 KB")
                 size = jpeg_size(data)
@@ -62,7 +62,6 @@ class ThemesTest(unittest.TestCase):
             with self.subTest(theme=folder.name):
                 row = next((l for l in readme.split("\n") if l.startswith(f"| `{folder.name}/` |")), None)
                 self.assertIsNotNone(row, "no row in themes/README.md")
-                self.assertIn(f"{folder.name}/screenshot.jpg", row, "the README row does not show the screenshot")
 
 
 if __name__ == "__main__":

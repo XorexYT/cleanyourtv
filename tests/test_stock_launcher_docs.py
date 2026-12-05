@@ -58,24 +58,6 @@ class Scripts(unittest.TestCase):
                          "build-and-install.sh and build-and-install.ps1 disagree on the stock launchers")
 
 
-class Readme(unittest.TestCase):
-    def test_section_is_there(self):
-        self.assertIsNotNone(home_section(), "README has no 'How the scripts protect Home' block")
-
-    def test_every_recognised_launcher_is_named(self):
-        section = home_section()
-        self.assertIsNotNone(section)
-        known = sh_known()
-        self.assertTrue(known, "no stock launchers were read out of the script")
-        for pkg in known:
-            self.assertIn(pkg, section,
-                          f"README's Home block does not name {pkg}, which the install scripts disable")
-
-    def test_the_none_override_is_still_offered(self):
-        section = home_section()
-        self.assertIsNotNone(section)
-        self.assertIn("`none`", section, "the README no longer says STOCK_LAUNCHER=none keeps the stock launcher")
-
 
 class Readers(unittest.TestCase):
     """The readers above, on documents written here, so neither test can pass by reading nothing."""
