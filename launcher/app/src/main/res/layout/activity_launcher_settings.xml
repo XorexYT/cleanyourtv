@@ -93,6 +93,34 @@
             style="@style/SettingsRow"
             android:layout_marginTop="28dp" />
 
+        <!-- This TV's address for the phone upload page, and its PIN choice. -->
+        <TextView
+            android:id="@+id/phoneUploadInfo"
+            style="@style/SettingsRow"
+            android:layout_marginTop="10dp" />
+
+        <TextView
+            android:id="@+id/weatherChoice"
+            style="@style/SettingsRow"
+            android:layout_marginTop="10dp" />
+
+        <TextView
+            android:id="@+id/temperatureChoice"
+            style="@style/SettingsRow"
+            android:layout_marginTop="10dp" />
+
+        <TextView
+            android:id="@+id/homeSetupChoice"
+            style="@style/SettingsRow"
+            android:layout_marginTop="10dp"
+            android:text="@string/setup_primary_title" />
+
+        <TextView
+            android:id="@+id/creditsChoice"
+            style="@style/SettingsRow"
+            android:layout_marginTop="10dp"
+            android:text="@string/credits_title" />
+
         <TextView
             android:id="@+id/animationsChoice"
             style="@style/SettingsRow"

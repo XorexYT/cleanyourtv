@@ -21,6 +21,14 @@
     <!-- YaOS (Yandex TV OS): HDMI, AV and the tuner all play in com.yandex.tv.live, whose activities require
          this permission (protection level normal, so it is granted at install). Ignored on other TVs. -->
     <uses-permission android:name="yandex.tv.permission.ACCESS_TV_SOURCE" />
+    <!-- Local change: the tile menu's Uninstall row (ACTION_DELETE) needs this since Android 9. Normal protection,
+         granted at install; Android still asks the viewer to confirm each uninstall. -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <!-- Local change: HeaderWeather reads the weather now from api.open-meteo.com while Home is on screen. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Local change: UploadService keeps the phone upload page running whatever is on screen. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
 
     <!-- Android 11+ package visibility: lets the launcher list the TV apps it shows as tiles, and the
          apps that declare a module card (docs/specs/card.md). -->
@@ -245,5 +253,20 @@
                 android:name="android.accessibilityservice"
                 android:resource="@xml/input_key_service" />
         </service>
+
+        <activity
+            android:name=".SetupActivity"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+        <activity
+            android:name=".CreditsActivity"
+            android:exported="false"
+            android:screenOrientation="landscape" />
+
+        <!-- The phone upload page. -->
+        <service
+            android:name=".UploadService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
     </application>
 </manifest>

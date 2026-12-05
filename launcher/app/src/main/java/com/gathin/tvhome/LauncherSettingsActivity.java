@@ -27,12 +27,17 @@ public final class LauncherSettingsActivity extends Activity {
     }
 
     static final String EXTRA_REORDER = "com.gathin.tvhome.extra.REORDER_FROM_SETTINGS";
+    /** Opened from setup: rows that need a finished Home, or that lead back to setup, are left out. */
+    static final String EXTRA_FROM_SETUP = "com.gathin.tvhome.extra.FROM_SETUP";
     private SharedPreferences choices;
     private final TextView[] columnChoices = new TextView[4];
     private final TextView[] rowChoices = new TextView[4];
     private static final int[] DOCK_OPACITIES = {100, 70, 50, 30};
     private final TextView[] dockChoices = new TextView[DOCK_OPACITIES.length];
     private TextView wallpaperChoice;
+    private TextView phoneUpload;
+    private TextView weatherChoice;
+    private TextView temperatureChoice;
     private TextView animationsChoice;
     private TextView advancedChoice;
     private TextView followThemeChoice;
@@ -50,7 +55,8 @@ public final class LauncherSettingsActivity extends Activity {
         choices = getSharedPreferences(Config.SETTINGS_NAME, MODE_PRIVATE);
         Config config = Config.load(this);
         View reorderChoice = findViewById(R.id.reorderChoice);
-        reorderChoice.setVisibility(config.launcherSettingsButton ? View.VISIBLE : View.GONE);
+        boolean fromSetup = getIntent().getBooleanExtra(EXTRA_FROM_SETUP, false);
+        reorderChoice.setVisibility(config.launcherSettingsButton && !fromSetup ? View.VISIBLE : View.GONE);
         reorderChoice.setOnClickListener(v -> {
             setResult(RESULT_OK, new Intent().putExtra(EXTRA_REORDER, true));
             finish();
@@ -108,6 +114,22 @@ public final class LauncherSettingsActivity extends Activity {
         }
         wallpaperChoice = findViewById(R.id.wallpaperChoice);
         wallpaperChoice.setOnClickListener(v -> showWallpaperPicker());
+        phoneUpload = findViewById(R.id.phoneUploadInfo);
+        phoneUpload.setOnClickListener(v -> SetupDialogs.choosePhoneUpload(this, this::refreshSetupRows));
+        weatherChoice = findViewById(R.id.weatherChoice);
+        weatherChoice.setOnClickListener(v -> SetupDialogs.chooseCity(this, () -> {
+            changed();
+            refreshSetupRows();
+        }));
+        temperatureChoice = findViewById(R.id.temperatureChoice);
+        temperatureChoice.setOnClickListener(v -> SetupDialogs.chooseUnit(this, () -> {
+            changed();
+            refreshSetupRows();
+        }));
+        findViewById(R.id.homeSetupChoice).setOnClickListener(v -> startActivity(
+                new Intent(this, SetupActivity.class).putExtra(SetupActivity.EXTRA_STEP, SetupActivity.PRIMARY)));
+        findViewById(R.id.creditsChoice).setOnClickListener(v -> startActivity(new Intent(this, CreditsActivity.class)));
+        refreshSetupRows();
         animationsChoice = findViewById(R.id.animationsChoice);
         animationsChoice.setOnClickListener(v -> {
             animations = !animations;
@@ -150,6 +172,8 @@ public final class LauncherSettingsActivity extends Activity {
             changed();
             refresh();
         });
+        findViewById(R.id.defaultHomeChoice).setVisibility(
+                AppSetup.opensRealScreen(this, Settings.ACTION_HOME_SETTINGS) ? View.VISIBLE : View.GONE);
         findViewById(R.id.defaultHomeChoice).setOnClickListener(v -> {
             Toast.makeText(this, R.string.home_settings_help, Toast.LENGTH_LONG).show();
             open(new Intent(Settings.ACTION_HOME_SETTINGS));
@@ -157,7 +181,8 @@ public final class LauncherSettingsActivity extends Activity {
         findViewById(R.id.tvSettingsChoice).setOnClickListener(v ->
                 open(SystemSettings.intent(this, Settings.ACTION_SETTINGS)));
         refresh();
-        if (config.launcherSettingsButton) reorderChoice.requestFocus();
+        findViewById(R.id.homeSetupChoice).setVisibility(fromSetup ? View.GONE : View.VISIBLE);
+        if (config.launcherSettingsButton && !fromSetup) reorderChoice.requestFocus();
         else columnChoices[Math.max(0, Math.min(columns - 4, 3))].requestFocus();
     }
 
@@ -167,6 +192,12 @@ public final class LauncherSettingsActivity extends Activity {
         for (int i = views.length - 1; i >= 0; i--) row.addView(views[i]);
     }
 
+    private void refreshSetupRows() {
+        phoneUpload.setText(UploadService.describe(this));
+        weatherChoice.setText(HeaderWeather.describe(this));
+        temperatureChoice.setText(HeaderWeather.describeUnit(this));
+    }
+
     private void showWallpaperPicker() {
         File dir = Config.dir(this);
         List<File> images = new java.util.ArrayList<>(WallpaperRotation.images(
@@ -174,15 +205,22 @@ public final class LauncherSettingsActivity extends Activity {
         // A theme with a single wallpaper.jpg offers that picture too (Config maps the choice back to it).
         File single = dir == null ? null : new File(dir, Config.WALLPAPER_NAME);
         if (single != null && single.isFile()) images.add(0, single);
+        // Local change: each row shows a small preview and the picture's name from wallpapers/captions.txt (the
+        // photographer credit after " - " is left for the caption on Home), or "Wallpaper n" without one.
+        java.util.Map<String, String> names = WallpaperCaptions.read(dir == null ? null : new File(dir, "wallpapers"));
         String[] labels = new String[images.size() + 1];
-        for (int i = 0; i < images.size(); i++) labels[i] = images.get(i).getName();
+        for (int i = 0; i < images.size(); i++) {
+            String name = names.get(images.get(i).getName());
+            if (name != null && name.contains(" - ")) name = name.substring(0, name.indexOf(" - ")).trim();
+            labels[i] = name == null || name.isEmpty() ? getString(R.string.wallpaper_numbered, i + 1) : name;
+        }
         labels[images.size()] = getString(R.string.wallpaper_none);
         String current = choices.getString(Config.WALLPAPER_CHOICE_KEY, null);
         int checked = "none".equals(current) ? images.size()
                 : indexOf(images, current);
         new AlertDialog.Builder(this)
                 .setTitle(R.string.wallpaper_label)
-                .setSingleChoiceItems(labels, checked, (dialog, which) -> {
+                .setSingleChoiceItems(new WallpaperPreviewAdapter(this, images, labels, checked), checked, (dialog, which) -> {
                     dialog.dismiss();
                     if (which == images.size()) {
                         choices.edit().putString(Config.WALLPAPER_CHOICE_KEY, "none").apply();

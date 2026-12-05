@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Home</string>
+    <string name="app_name" translatable="false">Xorex\'s Home</string>
     <string name="inputs">Inputs</string>
     <string name="wifi">Wi-Fi</string>
     <string name="settings">Settings</string>
@@ -45,8 +45,8 @@
     <string name="vpn">VPN</string>
     <string name="vpn_off">VPN off</string>
     <string name="home_settings">Choose default home</string>
-    <string name="home_settings_help">Select your original home to stop using CleanYourTV as Home, or CleanYourTV to switch back. The original launcher must be enabled and your TV must provide a home picker; use the restore script first if it was disabled.</string>
-    <string name="launcher_settings">Launcher settings</string>
+    <string name="home_settings_help">Select your original home to stop using Xorex\'s Home as Home, or Xorex\'s Home to switch back. The original launcher must be enabled and your TV must provide a home picker; use the restore script first if it was disabled.</string>
+    <string name="launcher_settings">Customisation</string>
     <string name="native_settings">Native settings</string>
     <string name="columns_label">Apps per row</string>
     <string name="rows_below_dock_label">Rows below dock</string>
@@ -54,6 +54,58 @@
     <string name="wallpaper_label">Wallpaper</string>
     <string name="wallpaper_state">Wallpaper: %1$s</string>
     <string name="wallpaper_none">None</string>
+    <string name="phone_upload_label" translatable="false">Phone upload</string>
+    <string name="phone_upload_info" translatable="false">Phone upload: http://%1$s:%2$d   PIN %3$s</string>
+    <string name="phone_upload_info_open" translatable="false">Phone upload: http://%1$s:%2$d   No PIN</string>
+    <string name="phone_upload_off" translatable="false">Phone upload: off</string>
+    <string name="phone_upload_offline" translatable="false">Phone upload: connect the TV to your network first</string>
+    <string name="phone_upload_set_pin" translatable="false">Use a PIN</string>
+    <string name="phone_upload_no_pin" translatable="false">No PIN</string>
+    <string name="phone_upload_turn_off" translatable="false">Turn the page off</string>
+    <string name="phone_upload_no_pin_warning" translatable="false">Anyone on this Wi-Fi could see this TV\'s wallpapers and add new ones.</string>
+    <string name="phone_upload_no_pin_confirm" translatable="false">Use no PIN</string>
+    <string name="phone_upload_pin_hint" translatable="false">4 to 8 digits</string>
+    <string name="phone_upload_pin_invalid" translatable="false">A PIN is 4 to 8 digits.</string>
+    <string name="weather_title" translatable="false">Weather</string>
+    <string name="weather_privacy" translatable="false">Shows the weather on the home screen. Your city is searched on Open-Meteo, and its coordinates are sent to Open-Meteo to fetch the weather.</string>
+    <string name="weather_city_hint" translatable="false">City</string>
+    <string name="weather_search" translatable="false">Search</string>
+    <string name="weather_off" translatable="false">Turn off</string>
+    <string name="weather_not_found" translatable="false">No city found. Check the name and the connection.</string>
+    <string name="temperature_title" translatable="false">Temperature</string>
+    <string name="temperature_celsius" translatable="false">Celsius (°C)</string>
+    <string name="temperature_fahrenheit" translatable="false">Fahrenheit (°F)</string>
+    <string name="temperature_state_c" translatable="false">Temperature: Celsius (°C)</string>
+    <string name="temperature_state_f" translatable="false">Temperature: Fahrenheit (°F)</string>
+    <string name="setup_customise_title" translatable="false">Make it yours</string>
+    <string name="setup_customise_body" translatable="false">Apps per row, rows below the dock, dock opacity, wallpaper, animations and the rest are all in one place. You can change them later under Customisation.</string>
+    <string name="setup_customise_open" translatable="false">Open all settings</string>
+    <string name="weather_state" translatable="false">Weather: %1$s</string>
+    <string name="weather_state_off" translatable="false">Weather: off</string>
+    <string name="credits_title" translatable="false">Credits and licences</string>
+    <string name="setup_welcome_title" translatable="false">Welcome to Xorex\'s Home</string>
+    <string name="setup_welcome_body" translatable="false">A clean home screen for your TV. A few quick choices, then you can preview it. If you already use another launcher, the TV may ask which one to open.</string>
+    <string name="setup_preview" translatable="false">Preview the home screen</string>
+    <string name="setup_preview_hint" translatable="false">This is a preview. Press Back to return to setup.</string>
+    <string name="setup_continue" translatable="false">Continue</string>
+    <string name="setup_upload_title" translatable="false">Send wallpapers from your phone</string>
+    <string name="setup_upload_body" translatable="false">Open this TV\'s address on a phone on the same Wi-Fi to send pictures to it. The connection is not encrypted, so use it only on a Wi-Fi you trust.</string>
+    <string name="setup_upload_choose" translatable="false">Choose a PIN or turn it off</string>
+    <string name="setup_weather_choose" translatable="false">Choose a city</string>
+    <string name="setup_primary_title" translatable="false">Make this your home screen</string>
+    <string name="setup_primary_body" translatable="false">Android TV may not offer a setting for this, and the TV\'s own home screen can take priority. Use your TV\'s default-home screen if it appears below. Otherwise open Accessibility settings and turn on Home button for Xorex\'s Home.</string>
+    <string name="setup_primary_body_path" translatable="false">This TV has no shortcut for this, so it takes a few steps: open TV settings, then go to Device Preferences, Accessibility, Home button, and turn it on. Then press Back to return here.</string>
+    <string name="setup_primary_tv_settings" translatable="false">Open TV settings</string>
+    <string name="setup_primary_home_settings" translatable="false">Open default-home settings</string>
+    <string name="setup_primary_helper" translatable="false">Open Accessibility settings</string>
+    <string name="setup_primary_helper_note" translatable="false">With the helper on, the TV\'s own home screen may flash for a moment before this one opens. It only watches for that screen. You can turn it off in the same place.</string>
+    <string name="setup_primary_done" translatable="false">This is now your TV\'s home screen.</string>
+    <string name="setup_primary_helper_on" translatable="false">The Home button helper is on. If the TV\'s own home screen appears, this one will open instead.</string>
+    <string name="setup_finish" translatable="false">Finish</string>
+    <string name="setup_finish_later" translatable="false">Skip for now</string>
+    <string name="setup_done_title" translatable="false">Setup is finished</string>
+    <string name="setup_done_body" translatable="false">Take a look at your new home screen. Press Back during the preview to come back here.</string>
+    <string name="wallpaper_numbered" translatable="false">Wallpaper %1$d</string>
     <string name="wallpaper_applied">Wallpaper changed</string>
     <string name="wallpaper_theme_default">Theme default</string>
     <string name="animations_state">Animations: %1$s</string>
@@ -104,6 +156,7 @@
     <string name="dock_edit_pick_place">Choose the dock place for this app and press OK. Back to cancel.</string>
     <string name="reorder">Reorder apps</string>
     <string name="tile_move">Move</string>
+    <string name="tile_uninstall" translatable="false">Uninstall</string>
     <string name="reorder_hint">OK picks up an app, arrows move it, Back places it. Back again to finish.</string>
     <string name="reorder_not_saved">Couldn\'t save the new order</string>
     <string name="app_library">App library</string>
